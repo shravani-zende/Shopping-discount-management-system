@@ -1,0 +1,102 @@
+
+#include <stdio.h>
+
+struct Product
+{
+    char name[50];
+    int quantity;
+    float price;
+    float amount;
+};
+
+struct Customer
+{
+    char name[50];
+    int n;
+    struct Product p[50];
+    float total;
+    float discount;
+    float finalAmount;
+};
+
+int main()
+{
+    struct Customer c;
+    int i;
+
+    printf("================================\n");
+    printf("  SHOPPING DISCOUNT SYSTEM\n");
+    printf("================================\n");
+
+    printf("Enter customer name: ");
+    scanf("%49s", c.name);
+
+    printf("Enter number of products: ");
+    scanf("%d", &c.n);
+
+    c.total = 0;
+
+    for(i = 0; i < c.n; i++)
+    {
+        printf("\nEnter product %d name: ", i + 1);
+        scanf("%49s", c.p[i].name);
+
+        printf("Enter quantity: ");
+        scanf("%d", &c.p[i].quantity);
+
+        printf("Enter price: ");
+        scanf("%f", &c.p[i].price);
+
+        c.p[i].amount =
+        c.p[i].quantity * c.p[i].price;
+
+        c.total += c.p[i].amount;
+    }
+
+    // Discount calculation
+    if(c.total >= 5000)
+    {
+        c.discount = c.total * 0.15;
+    }
+    else if(c.total >= 3000)
+    {
+        c.discount = c.total * 0.10;
+    }
+    else if(c.total >= 1000)
+    {
+        c.discount = c.total * 0.05;
+    }
+    else
+    {
+        c.discount = 0;
+    }
+
+    c.finalAmount = c.total - c.discount;
+
+    // Display bill
+    printf("\n========== SHOPPING BILL ==========\n");
+
+    printf("Customer Name: %s\n", c.name);
+
+    printf("\nProduct Details:\n");
+
+    printf("-----------------------------------\n");
+
+    for(i = 0; i < c.n; i++)
+    {
+        printf("\nProduct: %s\n", c.p[i].name);
+        printf("Quantity: %d\n", c.p[i].quantity);
+        printf("Price: Rs. %.2f\n", c.p[i].price);
+        printf("Amount: Rs. %.2f\n", c.p[i].amount);
+    }
+
+    printf("\n-----------------------------------\n");
+    printf("Total Amount : Rs. %.2f\n", c.total);
+    printf("Discount     : Rs. %.2f\n", c.discount);
+    printf("Final Amount : Rs. %.2f\n", c.finalAmount);
+    printf("-----------------------------------\n");
+
+    printf("\nThank you for shopping!\n");
+
+    return 0;
+}
